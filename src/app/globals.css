@@ -1,0 +1,726 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* तुमचा custom CSS */
+@import "tailwindcss";
+
+:root {
+  /* ACSC Banner-Inspired Colors */
+  --primary-color: #0097B2;
+  --secondary-color: #FFAE50;
+  --header-title-color: #2993a6;
+  --golden-gradient-start: #B6862C;
+  --golden-gradient-end: #7C5A1E;
+  --accent-color: #B9965B;
+  
+  /* Banner Gradient Colors */
+  --banner-gradient-start: #E6F3FF;
+  --banner-gradient-end: #B3D9FF;
+  --light-blue-primary: #87CEEB;
+  --light-blue-secondary: #ADD8E6;
+  --sky-blue: #87CEFA;
+  
+  /* Background Colors */
+  --background: #ffffff;
+  --foreground: #171717;
+  --soft-gradient-start: #E6F3FF;
+  --soft-gradient-end: #B3D9FF;
+  
+  /* Deep Blue Theme */
+  --deep-blue: #234E70;
+  --gold-border: #B6862C;
+  
+  /* Banner-specific colors */
+  --banner-light-blue: #E6F3FF;
+  --banner-medium-blue: #B3D9FF;
+  --banner-dark-blue: #4682B4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  /* Custom theme colors */
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-header-title: var(--header-title-color);
+  --color-golden-start: var(--golden-gradient-start);
+  --color-golden-end: var(--golden-gradient-end);
+  --color-accent: var(--accent-color);
+  --color-deep-blue: var(--deep-blue);
+  --color-gold-border: var(--gold-border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  font-weight: 500; /* Medium for body text */
+  line-height: 1.6;
+}
+
+/* Headings default to bold with Poppins */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+}
+
+/* Custom utility classes for ACSC theme */
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.text-secondary {
+  color: var(--secondary-color);
+}
+
+.text-header-title {
+  color: var(--header-title-color);
+}
+
+.bg-golden-gradient {
+  background: linear-gradient(to right, var(--golden-gradient-start), var(--golden-gradient-end));
+}
+
+.bg-soft-gradient {
+  background: linear-gradient(135deg, var(--soft-gradient-start), var(--soft-gradient-end));
+}
+
+.bg-banner-gradient {
+  background: linear-gradient(135deg, var(--banner-gradient-start), var(--banner-gradient-end));
+}
+
+.bg-light-blue-gradient {
+  background: linear-gradient(135deg, var(--light-blue-primary), var(--light-blue-secondary));
+}
+
+.bg-sky-gradient {
+  background: linear-gradient(135deg, var(--sky-blue), var(--banner-medium-blue));
+}
+
+.border-gold {
+  border-color: var(--gold-border);
+}
+
+.hover-accent:hover {
+  color: var(--accent-color);
+}
+
+/* Smooth transitions */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary-color);
+}
+
+/* Custom animations for enhanced UX */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 53%, 80%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  40%, 43% {
+    transform: translate3d(0, -8px, 0);
+  }
+  70% {
+    transform: translate3d(0, -4px, 0);
+  }
+  90% {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+/* Animation utility classes */
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse-custom {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-bounce-custom {
+  animation: bounce 1s infinite;
+}
+
+/* Enhanced hover effects */
+.hover-scale-102:hover {
+  transform: scale(1.02);
+}
+
+.hover-scale-105:hover {
+  transform: scale(1.05);
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Touch-friendly enhancements */
+.touch-manipulation {
+  touch-action: manipulation;
+}
+
+/* Focus styles for accessibility */
+.focus-ring:focus {
+  outline: 2px solid var(--secondary-color);
+  outline-offset: 2px;
+}
+
+/* Improved readability */
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass morphism effect */
+.glass {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Shimmer animation for active tabs */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* Animation delay utilities */
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+/* Enhanced golden gradient animations */
+@keyframes goldenGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 174, 80, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 174, 80, 0.5);
+  }
+}
+
+.animate-golden-glow {
+  animation: goldenGlow 2s ease-in-out infinite;
+}
+
+/* Subtle pulse animation for new items */
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(185, 150, 91, 0.4);
+  }
+  50% {
+    opacity: 0.95;
+    box-shadow: 0 0 0 4px rgba(185, 150, 91, 0);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
+
+/* Blinking and pulse animation for NEW badge */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+    transform: scale(1.05);
+  }
+}
+
+.animate-blink {
+  animation: blink 1s ease-in-out infinite;
+}
+
+.animate-pulse-red {
+  animation: pulse-red 1.5s ease-in-out infinite;
+}
+
+.animate-blink-pulse {
+  animation: blink 1s ease-in-out infinite, pulse-red 1.5s ease-in-out infinite;
+}
+
+/* Rotating border animation for news highlights */
+@keyframes border-rotate {
+  0% {
+    background-position: 0% 0%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes border-pulse {
+  0%, 100% {
+    box-shadow: 
+      0 0 0 2px rgba(255, 174, 80, 0.6),
+      0 0 8px rgba(255, 174, 80, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 3px rgba(255, 174, 80, 1),
+      0 0 12px rgba(255, 174, 80, 0.5),
+      0 0 20px rgba(255, 174, 80, 0.2);
+  }
+}
+
+.news-highlights-border {
+  position: relative;
+  overflow: visible;
+  border-radius: 4px;
+}
+
+.news-highlights-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 174, 80, 0) 0%,
+    rgba(255, 174, 80, 0) 30%,
+    rgba(255, 174, 80, 1) 50%,
+    rgba(255, 174, 80, 0) 70%,
+    rgba(255, 174, 80, 0) 100%
+  );
+  background-size: 400% 400%;
+  animation: border-rotate 4s linear infinite, border-pulse 2s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+  border: 2px solid rgba(255, 174, 80, 0.8);
+  border-radius: 4px;
+}
+
+.news-highlights-border > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll Animation Utilities */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Advanced 3D Transform Animations */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px) rotateY(-20deg);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px) rotateY(20deg);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-100px) rotateX(20deg);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(100px) rotateX(-20deg);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0;
+    transform: rotate(-15deg) scale(0.9);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes flipInHorizontal {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) scale(0.8);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes flipInVertical {
+  from {
+    opacity: 0;
+    transform: rotateX(90deg) scale(0.8);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(0deg) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Smooth easing functions */
+.ease-smooth {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.ease-bounce {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.ease-elastic {
+  transition-timing-function: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Infinite scroll animation for testimonials */
+@keyframes scroll-testimonials {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-testimonials {
+  animation: scroll-testimonials 40s linear infinite;
+}
+
+/* Vertical marquee animation for downloads */
+@keyframes vertical-marquee {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-vertical-marquee {
+  animation: vertical-marquee 25s linear infinite;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    filter: none !important;
+  }
+  
+  .animate-scroll-testimonials {
+    animation: none !important;
+  }
+
+  .animate-vertical-marquee {
+    animation: none !important;
+  }
+}
+
+/* Navigation Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Custom Scrollbar for Sidebars */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #0097B2;
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #007A9B;
+}
+
+/* PrincipalsDesk Modal - Glossy white background with outer shadow */
+.principal-modal-container {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), 
+              0 0 0 1px rgba(255, 255, 255, 0.8) inset, 
+              0 1px 3px rgba(0, 0, 0, 0.1) inset !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+    <rect width="800" height="600" fill="#ffffff"/>
+    
+    <!-- Background Elements -->
+    <circle cx="400" cy="300" r="250" fill="#FFFBEB"/>
+    <path d="M100 500 L700 500" stroke="#E5E7EB" stroke-width="2"/>
+    
+    <!-- Left Cone -->
+    <g transform="translate(200, 350)">
+        <path d="M0 150 L100 150 L85 130 L15 130 Z" fill="#F59E0B"/>
+        <path d="M15 130 L50 20 L85 130 Z" fill="#F97316"/>
+        <path d="M25 100 L75 100 L70 80 L30 80 Z" fill="white" opacity="0.9"/>
+        <path d="M35 60 L65 60 L60 45 L40 45 Z" fill="white" opacity="0.9"/>
+    </g>
+
+    <!-- Right Cone -->
+    <g transform="translate(500, 380) scale(0.8)">
+        <path d="M0 150 L100 150 L85 130 L15 130 Z" fill="#F59E0B"/>
+        <path d="M15 130 L50 20 L85 130 Z" fill="#F97316"/>
+        <path d="M25 100 L75 100 L70 80 L30 80 Z" fill="white" opacity="0.9"/>
+        <path d="M35 60 L65 60 L60 45 L40 45 Z" fill="white" opacity="0.9"/>
+    </g>
+
+    <!-- Main Sign -->
+    <g transform="translate(250, 150)">
+        <rect x="0" y="0" width="300" height="180" rx="20" fill="#FBBF24" stroke="#D97706" stroke-width="8"/>
+        <!-- Stripes Pattern -->
+        <defs>
+            <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="20" height="40" fill="#D97706" opacity="0.2"/>
+            </pattern>
+        </defs>
+        <rect x="10" y="10" width="280" height="160" rx="15" fill="url(#stripes)"/>
+        
+        <!-- Text Background -->
+        <rect x="40" y="40" width="220" height="100" rx="10" fill="#FEF3C7"/>
+        <text x="150" y="90" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="32" fill="#92400E">UNDER</text>
+        <text x="150" y="125" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="24" fill="#B45309">CONSTRUCTION</text>
+    </g>
+
+    <!-- Hanging Chains -->
+    <path d="M280 150 L280 50" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="8 4"/>
+    <path d="M520 150 L520 50" stroke="#9CA3AF" stroke-width="4" stroke-dasharray="8 4"/>
+    
+    <!-- Worker/Gear Icon (Simplified) -->
+    <g transform="translate(600, 100)">
+        <circle cx="50" cy="50" r="40" fill="#E5E7EB"/>
+        <path d="M50 20 L50 40 M50 60 L50 80 M20 50 L40 50 M60 50 L80 50" stroke="#9CA3AF" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="50" cy="50" r="15" fill="#F3F4F6"/>
+    </g>
+
+</svg>
