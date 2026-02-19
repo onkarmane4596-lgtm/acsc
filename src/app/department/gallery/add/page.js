@@ -22,9 +22,18 @@ export default function AddGalleryPage() {
 
   return (
     <div className="box">
-      <Input label="Sub Department ID" name="sub_department_id" onChange={handleChange} />
-      <Input label="Image URL" name="image" onChange={handleChange} />
-      <Input label="Caption" name="caption" onChange={handleChange} />
+      <div className="mb-4">
+        <label className="block text-sm font-bold mb-2">Sub Department ID</label>
+        <input name="sub_department_id" onChange={handleChange} className="w-full border p-3" />
+      </div>
+      <div className="mb-4">
+        <label className="block text-sm font-bold mb-2">Image URL</label>
+        <input name="image" onChange={handleChange} className="w-full border p-3" />
+      </div>
+      <div className="mb-4">
+        <label className="block text-sm font-bold mb-2">Caption</label>
+        <input name="caption" onChange={handleChange} className="w-full border p-3" />
+      </div>
       <button onClick={save} className="btn">Save</button>
     </div>
   );

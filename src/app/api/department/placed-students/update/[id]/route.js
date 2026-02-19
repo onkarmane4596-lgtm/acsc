@@ -3,14 +3,14 @@ import pool from '@/lib/db';
 
 export async function PUT(request, { params }) {
   let connection;
-  
+
   try {
     const { id } = params;
     const formData = await request.formData();
     const dept_id = formData.get('dept_id');
     const student_name = formData.get('student_name');
     const company_name = formData.get('company_name');
-    const package = formData.get('package');
+    const packageAmount = formData.get('package');
     const year = formData.get('year');
 
     if (!dept_id) {
@@ -31,7 +31,7 @@ export async function PUT(request, { params }) {
 
     await connection.execute(
       `UPDATE dept_placed_students SET student_name = ?, company_name = ?, package = ?, year = ? WHERE id = ? AND dept_id = ?`,
-      [student_name, company_name, package, year, id, dept_id]
+      [student_name, company_name, packageAmount, year, id, dept_id]
     );
 
     return NextResponse.json({ success: true, message: 'Updated successfully' });

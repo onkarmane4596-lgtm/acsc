@@ -3,16 +3,16 @@ import pool from '@/lib/db';
 
 export async function POST(request) {
   let connection;
-  
+
   try {
     const formData = await request.formData();
     const dept_id = formData.get('dept_id');
     const student_name = formData.get('student_name');
     const company_name = formData.get('company_name');
-    const package = formData.get('package');
+    const packageAmount = formData.get('package');
     const year = formData.get('year');
 
-    if (!dept_id || !student_name || !company_name || !package || !year) {
+    if (!dept_id || !student_name || !company_name || !packageAmount || !year) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -26,7 +26,7 @@ export async function POST(request) {
       const path = require('path');
       const uploadDir = path.join(process.cwd(), 'public', 'uploads');
       await fs.mkdir(uploadDir, { recursive: true });
-      
+
       const fileName = `placed_students_${Date.now()}_${file.name}`;
       const fullPath = path.join(uploadDir, fileName);
       const buffer = Buffer.from(await file.arrayBuffer());
@@ -43,7 +43,7 @@ export async function POST(request) {
 
     await connection.execute(
       `INSERT INTO dept_placed_students (dept_id, student_name, company_name, package, year, image_path, display_order) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [dept_id, student_name, company_name, package, year, filePath, displayOrder]
+      [dept_id, student_name, company_name, packageAmount, year, filePath, displayOrder]
     );
 
     return NextResponse.json({ success: true, message: 'Added successfully' });

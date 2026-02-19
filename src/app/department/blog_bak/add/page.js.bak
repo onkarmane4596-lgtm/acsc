@@ -22,8 +22,14 @@ export default function AddBlogPage() {
 
   return (
     <div className="box">
-      <Input label="Sub Department ID" name="sub_department_id" onChange={handleChange} />
-      <Input label="Title" name="title" onChange={handleChange} />
+      <div className="mb-4">
+        <label className="block text-sm font-bold mb-2">Sub Department ID</label>
+        <input name="sub_department_id" onChange={handleChange} className="w-full border p-3" />
+      </div>
+      <div className="mb-4">
+        <label className="block text-sm font-bold mb-2">Title</label>
+        <input name="title" onChange={handleChange} className="w-full border p-3" />
+      </div>
       <textarea
         name="content"
         onChange={handleChange}
